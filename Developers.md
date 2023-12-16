@@ -25,9 +25,9 @@ if (dh)
 
 ## SKSE Messaging Interface
 
-1. Copy [src/SkyrimVRESLAPI.h](src/SkyrimVRESLAPI.h) and [src/SkyrimVRESLAPI.cpp](src/SkyrimVRESLAPI.cpp) into your project.
+1. Copy [src/SkyrimVRESLAPI.h](src/SkyrimVRESLAPI.h) and [src/SkyrimVRESLAPI.cpp](src/SkyrimVRESLAPI.cpp) into your project. For SKSE based modes, use the SKSE variants [src/SkyrimVRESLAPI_SKSE.h](src/SkyrimVRESLAPI_SKSE.h) and [src/SkyrimVRESLAPI_SKSE.cpp](src/SkyrimVRESLAPI_SKSE.cpp) instead.
    - We recommend you use [vcpkg to manage](#manage-dependency-with-vcpkg)
-2. Include the header `#include "SkyrimVRESLAPI.h"`
+2. Include the header `#include "SkyrimVRESLAPI.h"` (or `SkyrimVRESLAPI_SKSE.h`).
 3. Get API doing SKSE PostDataLoaded (any earlier and no data will be available) with `SkyrimVRESLPluginAPI::GetSkyrimVRESLInterface001()`. By default the handle is in the global `g_SkyrimVRESLInterface`.
 
 ```cpp
