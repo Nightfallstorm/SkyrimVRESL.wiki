@@ -128,3 +128,31 @@ if (!VRcompiledFileCollection && VRhandle != NULL) {
     logger::info("VRcompiledFileCollection {} regular {} light"sv, VRcompiledFileCollection->files.size(), VRcompiledFileCollection->smallFiles.size());
 }
 ```
+# Changed Functions
+
+This lists the functions changed by SkyrimVRESL. You may need to update if you use any of these:
+
+## CommonLibVR
+
+```cpp
+TESDataHandler::GetSingleton()
+TESForm* TESDataHandler::LookupForm(FormID a_rawFormID, std::string_view a_modName)
+const TESFile* TESDataHandler::LookupLoadedModByName(std::string_view a_modName)
+const TESFile* TESDataHandler::LookupLoadedModByIndex(std::uint8_t a_index)
+const TESFile* TESDataHandler::LookupLoadedLightModByIndex(std::uint16_t a_index)
+```
+
+## CommonLibNG
+
+```cpp
+TESDataHandler::GetSingleton()
+[[nodiscard]] inline TESFile** GetLoadedMods()
+[[nodiscard]] inline const TESFile* const* GetLoadedMods()
+[[nodiscard]] inline std::uint8_t GetLoadedModCount()
+[[nodiscard]] inline TESFile** GetLoadedLightMods() 
+[[nodiscard]] inline const TESFile* const* GetLoadedLightMods()
+[[nodiscard]] inline std::uint8_t GetLoadedLightModCount()
+FormID TESDataHandler::LookupFormID(FormID a_localFormID, std::string_view a_modName)
+FormID TESDataHandler::LookupFormIDRaw(FormID a_rawFormID, std::string_view a_modName)
+```
+
