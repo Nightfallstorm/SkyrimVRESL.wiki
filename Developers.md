@@ -25,7 +25,7 @@ if (dh)
 
 ## SKSE Messaging Interface
 
-1. Copy [src/SkyrimVRESLAPI.h](src/SkyrimVRESLAPI.h) and [src/SkyrimVRESLAPI.cpp](src/SkyrimVRESLAPI.cpp) into your project. For SKSE based modes, use the SKSE variants [src/SkyrimVRESLAPI_SKSE.h](src/SkyrimVRESLAPI_SKSE.h) and [src/SkyrimVRESLAPI_SKSE.cpp](src/SkyrimVRESLAPI_SKSE.cpp) instead.
+1. Copy [src/SkyrimVRESLAPI.h](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI.h) and [src/SkyrimVRESLAPI.cpp](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI.cpp) into your project. For SKSE based modes, use the SKSE variants [src/SkyrimVRESLAPI_SKSE.h](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI_SKSE.h) and [src/SkyrimVRESLAPI_SKSE.cpp](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI_SKSE.cpp) instead.
    - We recommend you use [vcpkg to manage](#manage-dependency-with-vcpkg)
 2. Include the header `#include "SkyrimVRESLAPI.h"` (or `SkyrimVRESLAPI_SKSE.h`).
 3. Get API doing SKSE PostDataLoaded (any earlier and no data will be available) with `SkyrimVRESLPluginAPI::GetSkyrimVRESLInterface001()`. By default the handle is in the global `g_SkyrimVRESLInterface`.
@@ -65,7 +65,7 @@ void MessageHandler(SKSE::MessagingInterface::Message* a_message)
 
 ### Manage dependency with vcpkg
 
-VCPKG is supported using a custom port found in [cmake/ports/SkyrimVRESL](cmake/ports/SkyrimVRESL).
+VCPKG is supported using a custom port found in [cmake/ports/SkyrimVRESL](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/cmake/ports/SkyrimVRESL).
 
 1. Edit vcpkg.json to add `skyrimvresl`. This is case-sensitive.
 
@@ -88,7 +88,7 @@ VCPKG is supported using a custom port found in [cmake/ports/SkyrimVRESL](cmake/
         }
 ```
 
-3. Copy [cmake/ports/SkyrimVRESL](cmake/ports/SkyrimVRESL) to `/cmake/ports` in your project.
+3. Copy [cmake/ports/SkyrimVRESL](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/cmake/ports/SkyrimVRESL) to `/cmake/ports` in your project.
 4. Modify CMakeFiles.txt to include the files.
 
 ```cmake
