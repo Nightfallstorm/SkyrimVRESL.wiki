@@ -23,6 +23,25 @@ if (dh)
 				logger::info("Commonlib TESDataHandler {} regular {} light"sv, dh->GetLoadedModCount(), dh->GetLoadedLightModCount()); // NG functions with built in support
 ```
 
+### Porting SSE dlls
+
+To the extent the SSE dll uses the standard CommonLib functions we provide in CommonlibVR/NG, it should `just work` once compiled with CommonLibVR/NG. However, if a dll directly accesses `compiledFileCollection`, then VR must access `VRcompiledFileCollection` instead. **Please also address the case where SkyrimVRESL is not available.** See an example below from [Seasons of Skyrim VR](https://github.com/alandtse/SeasonsOfSkyrim/blob/da990bf9e9ceff9a1773cc29da3a604f6ca6dbb8/src/SeasonManager.cpp#L168-L179).
+
+```cpp
+#ifndef SKYRIMVR // SSE version
+	const auto&  mods = RE::TESDataHandler::GetSingleton()->compiledFileCollection;
+	const size_t actualModCount = mods.files.size() + mods.smallFiles.size();
+#else // VR Version
+	auto&  mods = RE::TESDataHandler::GetSingleton()->VRcompiledFileCollection; // Note use of the VR version
+	size_t actualModCount = 0;
+	if (mods) { // SkyrimVRESL is available.
+		actualModCount = mods->files.size() + mods->smallFiles.size(); 
+	} else { // SkyrimVRESL is not available.
+		actualModCount = RE::TESDataHandler::GetSingleton()->loadedModCount;
+	}
+#endif
+```
+
 ## SKSE Messaging Interface
 
 1. Copy [src/SkyrimVRESLAPI.h](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI.h) and [src/SkyrimVRESLAPI.cpp](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI.cpp) into your project. For SKSE based modes, use the SKSE variants [src/SkyrimVRESLAPI_SKSE.h](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI_SKSE.h) and [src/SkyrimVRESLAPI_SKSE.cpp](https://github.com/Nightfallstorm/SkyrimVRESL/tree/main/src/SkyrimVRESLAPI_SKSE.cpp) instead.
