@@ -7,4 +7,4 @@ Yes
 New save is required
 
 ## My modding tools don't recognize ESLs
-You'll need to update them to support ESLs. See TODO for status on various modding tools
+You'll need to update them to support ESLs. See the [status page](https://github.com/Nightfallstorm/SkyrimVRESL/wiki/Modding-Tools-status) for status on various modding tools
